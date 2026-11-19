@@ -45,4 +45,4 @@ def is_valid_palindrome_two(input_str):
 
 
 
-print(is_valid_palindrome_two("0P"))
+print(is_valid_palindrome_two("PPP"))

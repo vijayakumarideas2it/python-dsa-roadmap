@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/python-dsa-roadmap.iml" filepath="$PROJECT_DIR$/.idea/python-dsa-roadmap.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/python-dsa-problem.iml" filepath="$PROJECT_DIR$/.idea/python-dsa-problem.iml" />
     </modules>
   </component>
 </project>
