@@ -66,8 +66,38 @@ def is_sorted(numbers, index=0):
 
     return is_sorted(numbers, index+1)
 
-print(is_sorted([10,20,30,40,50, 43], 0))
+#print(is_sorted([10,20,30,40,50, 43], 0))
 
+
+def calculate_sum(input_ls):
+    total = 0
+
+    for item in input_ls:
+
+        if type(item) == list:
+            total = total + calculate_sum(item)
+        else:
+            total = total + item
+
+    return total
+
+
+def r_calculate_sum(input_list, index):
+    if len(input_list) == index:
+        return 0
+
+    total = 0
+    if type(input_list[index]) == list:
+        total = total + r_calculate_sum(input_list[index], 0)
+    else:
+        total = total + input_list[index]
+
+    total = total + r_calculate_sum(input_list, index + 1)
+
+    return total
+
+
+print(r_calculate_sum([1,[2,[3,4],5],6], 0))
 
 
 
