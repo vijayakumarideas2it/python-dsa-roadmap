@@ -1,224 +1,26 @@
-class Employee:
-    def __init__(self, name, salary):
-        self.name = name
-        self.salary = salary
 
-    def calculate_salary(self):
-        return self.salary * 12
+# Parameterised Recursion call
+def get_sum_of_arr_one(ip_list, total_sum, index):
+    if len(ip_list) == index:
+        return total_sum
 
-    def save_to_database(self):
-        print("Saving employee to database")
+    return get_sum_of_arr_one(ip_list, total_sum + ip_list[index], index + 1)
 
-    def generate_report(self):
-        print("Generating employee report")
+# Functional Recursion call
+def get_sum_of_arr_two(ip_list, i):
+    if i == len(ip_list):
+        return 0
 
-    def send_email(self):
-        print("Sending employee email")
+    return ip_list[i] + get_sum_of_arr_two(ip_list, i+1)
 
+input_list = [2,1,3,5]
+#print(get_sum_of_arr_two(input_list, 0))
 
+def get_fibonacci_no(n):
+    if n <= 1:
+        return n
 
+    return get_fibonacci_no(n-1) + get_fibonacci_no(n-2)
 
+print(get_fibonacci_no(2))
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class Payment:
-    def pay(self, payment_type, amount):
-        if payment_type == "credit_card":
-            print(f"Paid {amount} using Credit Card")
-
-        elif payment_type == "upi":
-            print(f"Paid {amount} using UPI")
-
-        elif payment_type == "paypal":
-            print(f"Paid {amount} using PayPal")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class Bird:
-    def fly(self):
-        print("Bird is flying")
-
-
-class Sparrow(Bird):
-    def fly(self):
-        print("Sparrow is flying")
-
-
-class Penguin(Bird):
-    def fly(self):
-        raise Exception("Penguins cannot fly")
-
-def make_bird_fly(bird):
-    bird.fly()
-
-
-sparrow = Sparrow()
-penguin = Penguin()
-
-make_bird_fly(sparrow)
-make_bird_fly(penguin)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-from abc import ABC, abstractmethod
-
-
-class Machine(ABC):
-
-    @abstractmethod
-    def print_document(self):
-        pass
-
-    @abstractmethod
-    def scan_document(self):
-        pass
-
-    @abstractmethod
-    def fax_document(self):
-        pass
-
-
-class SimplePrinter(Machine):
-
-    def print_document(self):
-        print("Printing document")
-
-    def scan_document(self):
-        raise NotImplementedError("Cannot scan")
-
-    def fax_document(self):
-        raise NotImplementedError("Cannot fax")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class MySQLDatabase:
-
-    def save(self, data):
-        print(f"Saving {data} into MySQL")
-
-
-class UserService:
-
-    def __init__(self):
-        self.database = MySQLDatabase()
-
-    def create_user(self, user):
-        self.database.save(user)
-
-service = UserService()
-service.create_user("John")
